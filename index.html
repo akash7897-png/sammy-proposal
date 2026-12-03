@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सैमी, तुम्हारे लिए 💗</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Mukta:wght@300;400;600&family=Tillana:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<audio id="song" src="music/song.mp3" loop preload="auto"></audio>
+
+<canvas id="hearts"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- Entry screen: browser needs one tap to allow music -->
+<section id="intro" class="screen glass active">
+  <div class="envelope">💌</div>
+  <h1 class="script">सैमी...</h1>
+  <p>तुम्हारे लिए एक छोटा सा सरप्राइज़ है</p>
+  <button id="openBtn" class="btn">खोलो इसे 💗</button>
+</section>
+
+<main id="main" class="hidden">
+
+  <button id="muteBtn" class="mute glass" aria-label="गाना चालू या बंद">🎵</button>
+
+  <section class="hero">
+    <p class="small">एक बात कहनी थी तुमसे</p>
+    <h1 class="script big" id="typed"></h1>
+    <p class="scroll">नीचे स्क्रॉल करो ↓</p>
+  </section>
+
+  <section class="gallery">
+    <h2 class="script">मेरी फ़ेवरेट तस्वीरें</h2>
+
+    <article class="photo glass tilt" data-tilt>
+      <div class="frame"><img src="photos/photo1.jpg" alt="सैमी" style="object-position:50% 30%" onerror="this.parentNode.classList.add('empty')"><span class="ph">photos/photo1.jpg</span></div>
+      <p>इस धूप में तुम्हारी मुस्कान, सोने जैसी चमक रही है ☀️</p>
+    </article>
+
+    <article class="photo glass tilt" data-tilt>
+      <div class="frame"><img src="photos/photo2.jpg" alt="सैमी" style="object-position:50% 30%" onerror="this.parentNode.classList.add('empty')"><span class="ph">photos/photo2.jpg</span></div>
+      <p>ये स्माइल... सच में, दिन बन जाता है मेरा 😊</p>
+    </article>
+
+    <article class="photo glass tilt" data-tilt>
+      <div class="frame"><img src="photos/photo3.jpg" alt="सैमी" style="object-position:52% 30%" onerror="this.parentNode.classList.add('empty')"><span class="ph">photos/photo3.jpg</span></div>
+      <p>झुमके, लाल लिपस्टिक और तुम। बस, और कुछ चाहिए ही नहीं ✨</p>
+    </article>
+
+    <article class="photo glass tilt" data-tilt>
+      <div class="frame"><img src="photos/photo4.jpg" alt="सैमी" style="object-position:64% 25%" onerror="this.parentNode.classList.add('empty')"><span class="ph">photos/photo4.jpg</span></div>
+      <p>बालों में फूल लगाए तुम, ख़ुद एक खिला हुआ फूल लगती हो 🌸</p>
+    </article>
+
+    <article class="photo glass tilt" data-tilt>
+      <div class="frame"><img src="photos/photo5.jpg" alt="सैमी" style="object-position:45% 40%" onerror="this.parentNode.classList.add('empty')"><span class="ph">photos/photo5.jpg</span></div>
+      <p>सादगी में भी इतनी प्यारी, तुम्हारी आँखें सब कह देती हैं 💫</p>
+    </article>
+  </section>
+
+  <section class="words glass">
+    <h2 class="script">कुछ बातें तुम्हारे बारे में</h2>
+    <p class="line">तुम्हारी हँसी मेरे सबसे अच्छे गाने से भी प्यारी है 🎶</p>
+    <p class="line">तुम्हारे साथ वक़्त कब बीत जाता है, पता ही नहीं चलता ⏳</p>
+    <p class="line">तुम जैसी हो, बिल्कुल वैसी ही मुझे सबसे ज़्यादा पसंद हो 💗</p>
+  </section>
+
+  <!-- Cute question chain -->
+  <section class="quiz">
+    <div class="qcard glass" id="qcard">
+      <p class="qcount" id="qcount"></p>
+      <h2 class="qtext" id="qtext"></h2>
+      <div class="qbtns" id="qbtns"></div>
+      <p class="qreply" id="qreply"></p>
+    </div>
+  </section>
+
+  <!-- The big question -->
+  <section class="final" id="final">
+    <div class="finalcard glass">
+      <div class="ring">💍</div>
+      <h2 class="script">सैमी...</h2>
+      <p class="ask">अगर मैं तुम्हारे साथ अपनी पूरी ज़िंदगी बिताना चाहूँ,<br>तो क्या तुम मेरी लाइफ़ पार्टनर बनना चाहोगी? 💞</p>
+      <div class="yn" id="yn">
+        <button id="yes" class="btn yes">हाँ 💖</button>
+        <button id="no" class="btn no">ना 🙈</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+
+  <section class="celebrate hidden" id="celebrate">
+    <div class="glass cbox">
+      <h1 class="script big">उसने हाँ कह दिया! 🎉</h1>
+      <p>आज से मेरी हर सुबह तुम्हारे नाम, सैमी 💗<br>Forever &amp; always.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
